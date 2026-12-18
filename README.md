@@ -1,4 +1,6 @@
-# ChatFat
+<p align="center">
+  <img src="docs/banner.svg" alt="ChatFat: group chat with end-to-end encrypted rooms" width="100%">
+</p>
 
 Real-time group chat on **raw WebSockets** — no Socket.IO, no framework, no build step.
 One Node process serves the browser client over HTTP and relays every message over a
