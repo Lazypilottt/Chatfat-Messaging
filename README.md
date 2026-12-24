@@ -7,6 +7,10 @@ One Node process serves the browser client over HTTP and relays every message ov
 WebSocket on the same port. Rooms can be **locked**: end-to-end encrypted in the browser,
 with the server reduced to a blind relay that stores and forwards ciphertext it cannot read.
 
+[![Lazypilot joins lab-room and Lazypilot2 answers from a second browser. Lazypilot opens a live poll, both vote, and a /burn message counts down before it disappears.](docs/media/demo.gif)](docs/media/demo.mp4)
+
+Two browsers on one server, recorded with `DATABASE_URL=memory`. Click for the [sharper video](docs/media/demo.mp4).
+
 ```bash
 npm install
 npm start                              # port 3000, no accounts, nothing stored
@@ -14,6 +18,18 @@ npm start                              # port 3000, no accounts, nothing stored
 
 Open the printed **lan** link on each machine. If one cannot connect, the firewall is the
 first suspect: `sudo ufw allow 3000/tcp`.
+
+---
+
+## What it looks like
+
+| Lobby: rooms sorted busiest first | A room: a live poll and a `/burn` message |
+| --- | --- |
+| [![The lobby with three rooms, the busiest one highlighted, and a form to create a room with an optional lock](docs/media/lobby.png)](docs/media/lobby.png) | [![lab-room with two people, a live poll on lunch with two votes and a message that burns in 11 seconds](docs/media/room.png)](docs/media/room.png) |
+| **Joining a locked room: the passphrase stays in the browser** | **Inside it: key fingerprint, encrypted messages, a private whisper** |
+| [![The unlock dialog for night-shift, saying what the encryption does and does not hide from the server](docs/media/unlock.png)](docs/media/unlock.png) | [![night-shift with the key fingerprint in the header, messages marked with a lock and a private whisper](docs/media/locked.png)](docs/media/locked.png) |
+| **Dark theme** | **Join screen** |
+| [![The same locked room in the dark theme](docs/media/dark.png)](docs/media/dark.png) | [![The join screen with the name Lazypilot filled in and the server reachable](docs/media/join.png)](docs/media/join.png) |
 
 ---
 
